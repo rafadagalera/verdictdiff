@@ -1,4 +1,4 @@
-# Verdictdiff
+# Contraprova
 
 Check two recorded LLM runs before shipping a prompt change. No model credentials or network calls required.
 
