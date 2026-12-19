@@ -98,3 +98,29 @@ def evaluate(cases, base, candidate):
         "regressions": losses,
         "p_value": probability,
     }
+
+
+def main():
+    import argparse
+
+    p = argparse.ArgumentParser(description=__doc__)
+    for name in ("cases", "baseline", "candidate"):
+        p.add_argument(name)
+    p.add_argument("--budget", type=int, default=0)
+    args = p.parse_args()
+    if args.budget < 0:
+        p.error("negative budget")
+    try:
+        inputs = []
+        for path in (args.cases, args.baseline, args.candidate):
+            with open(path, encoding="utf8") as stream:
+                inputs.append(read(stream))
+        report = evaluate(*inputs)
+    except (OSError, ValueError, TypeError, KeyError) as e:
+        p.error(str(e))
+    print(json.dumps(report, indent=2))
+    return int(report["regressions"] > args.budget)
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
